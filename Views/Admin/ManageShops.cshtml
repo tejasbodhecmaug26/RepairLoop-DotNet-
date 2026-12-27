@@ -1,0 +1,311 @@
+﻿@model List<RepairLoop.ViewModels.AdminShopViewModel>
+
+@{
+    ViewData["Title"] = "Manage Repair Shops";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between
+        align-items-center mb-4">
+
+        <h2 class="text-success fw-bold">
+            Manage Repair Shops
+        </h2>
+
+        <a asp-controller="Admin"
+           asp-action="Dashboard"
+           class="btn btn-outline-success">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+    <!-- Success Message -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    <!-- Error Message -->
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
+    <!-- Shop Statistics -->
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+            <div class="card border-warning shadow-sm">
+                <div class="card-body text-center">
+
+                    <h5>Pending Shops</h5>
+
+                    <h2 class="text-warning">
+                        @Model.Count(s => s.VerificationStatus == "Pending")
+                    </h2>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-success shadow-sm">
+                <div class="card-body text-center">
+
+                    <h5>Approved Shops</h5>
+
+                    <h2 class="text-success">
+                        @Model.Count(s => s.VerificationStatus == "Approved")
+                    </h2>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-danger shadow-sm">
+                <div class="card-body text-center">
+
+                    <h5>Rejected Shops</h5>
+
+                    <h2 class="text-danger">
+                        @Model.Count(s => s.VerificationStatus == "Rejected")
+                    </h2>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Repair Shop Details -->
+    @if (Model.Count == 0)
+    {
+        <div class="alert alert-info">
+
+            <h5>No repair shops registered yet.</h5>
+
+            <p class="mb-0">
+                Registered repair shops will appear here
+                for Admin verification.
+            </p>
+
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+
+            @foreach (var shop in Model)
+            {
+                <div class="col-lg-6">
+
+                    <div class="card shadow-sm h-100">
+
+                        <div class="card-header bg-success text-white">
+
+                            <h5 class="mb-0">
+                                @shop.ShopName
+                            </h5>
+
+                        </div>
+
+                        <div class="card-body">
+
+                            <p>
+                                <strong>Shop ID:</strong>
+                                @shop.ShopId
+                            </p>
+
+                            <h6 class="text-success">
+                                Owner Information
+                            </h6>
+
+                            <p>
+                                <strong>Owner Name:</strong>
+                                @shop.OwnerName
+                            </p>
+
+                            <p>
+                                <strong>Owner Email:</strong>
+                                @shop.OwnerEmail
+                            </p>
+
+                            <p>
+                                <strong>Owner Status:</strong>
+
+                                @if (shop.IsOwnerActive)
+                                {
+                                    <span class="badge bg-success">
+                                        Active
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">
+                                        Blocked
+                                    </span>
+                                }
+                            </p>
+
+                            <hr />
+
+                            <h6 class="text-success">
+                                Shop Information
+                            </h6>
+
+                            <p>
+                                <strong>Mobile Number:</strong>
+                                @shop.MobileNumber
+                            </p>
+
+                            <p>
+                                <strong>Address:</strong>
+                                @shop.Address
+                            </p>
+
+                            <p>
+                                <strong>City:</strong>
+                                @shop.City
+                            </p>
+
+                            <p>
+                                <strong>State:</strong>
+                                @shop.State
+                            </p>
+
+                            <p>
+                                <strong>Pin Code:</strong>
+                                @shop.PinCode
+                            </p>
+
+                            <p>
+                                <strong>Specialization:</strong>
+                                @shop.Specialization
+                            </p>
+
+                            <p>
+                                <strong>Description:</strong>
+                                @(shop.Description ?? "Not provided")
+                            </p>
+
+                            <hr />
+
+                            <h6 class="text-success">
+                                Shop Location
+                            </h6>
+
+                            <p>
+                                <strong>Latitude:</strong>
+                                @shop.Latitude
+                            </p>
+
+                            <p>
+                                <strong>Longitude:</strong>
+                                @shop.Longitude
+                            </p>
+
+                            <hr />
+
+                            <p>
+                                <strong>Verification Status:</strong>
+
+                                @if (shop.VerificationStatus == "Pending")
+                                {
+                                    <span class="badge bg-warning text-dark">
+                                        Pending
+                                    </span>
+                                }
+                                else if (shop.VerificationStatus == "Approved")
+                                {
+                                    <span class="badge bg-success">
+                                        Approved
+                                    </span>
+                                }
+                                else if (shop.VerificationStatus == "Rejected")
+                                {
+                                    <span class="badge bg-danger">
+                                        Rejected
+                                    </span>
+                                }
+                            </p>
+
+                            @if (!shop.IsOwnerActive)
+                            {
+                                <div class="alert alert-warning">
+                                    This shop owner is blocked.
+                                    Shop approval is not allowed.
+                                </div>
+                            }
+
+                        </div>
+
+                        <div class="card-footer bg-white">
+
+                            <div class="d-flex gap-2">
+
+                                @if (shop.VerificationStatus != "Approved"
+                                    && shop.IsOwnerActive)
+                                {
+                                    <form asp-controller="Admin"
+                                          asp-action="ApproveShop"
+                                          method="post"
+                                          asp-antiforgery="true">
+
+                                        <input type="hidden"
+                                               name="shopId"
+                                               value="@shop.ShopId" />
+
+                                        <button type="submit"
+                                                class="btn btn-success"
+                                                onclick="return confirm('Approve this repair shop?');">
+
+                                            Approve
+
+                                        </button>
+
+                                    </form>
+                                }
+
+                                @if (shop.VerificationStatus != "Rejected")
+                                {
+                                    <form asp-controller="Admin"
+                                          asp-action="RejectShop"
+                                          method="post"
+                                          asp-antiforgery="true">
+
+                                        <input type="hidden"
+                                               name="shopId"
+                                               value="@shop.ShopId" />
+
+                                        <button type="submit"
+                                                class="btn btn-danger"
+                                                onclick="return confirm('Reject this repair shop?');">
+
+                                            Reject
+
+                                        </button>
+
+                                    </form>
+                                }
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+
+</div>

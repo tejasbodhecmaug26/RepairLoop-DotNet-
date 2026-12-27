@@ -1,0 +1,121 @@
+﻿@model RepairLoop.ViewModels.ShopDashboardViewModel
+
+@{
+    ViewData["Title"] = "Shop Owner Dashboard";
+}
+
+<div class="container mt-4">
+
+    <h2 class="text-success fw-bold">
+        Shop Owner Dashboard
+    </h2>
+
+    <p class="text-muted">
+        Welcome, @Model.OwnerName
+    </p>
+
+    <hr />
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    @if (!Model.HasShop)
+    {
+        <div class="card shadow-sm">
+            <div class="card-body">
+
+                <h4>Register Your Repair Shop</h4>
+
+                <p>
+                    Create your shop profile to start
+                    your business on RepairLoop.
+                </p>
+
+                <a asp-controller="Shop"
+                   asp-action="RegisterShop"
+                   class="btn btn-success">
+                    Register Shop
+                </a>
+
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-sm mb-4">
+
+            <div class="card-header bg-success text-white">
+                My Repair Shop
+            </div>
+
+            <div class="card-body">
+
+                <h3>@Model.ShopName</h3>
+
+                <p>City: @Model.City</p>
+
+                @if (Model.VerificationStatus == "Pending")
+                {
+                    <div class="alert alert-warning">
+                        Your shop is waiting for Admin approval.
+                    </div>
+                }
+                else if (Model.VerificationStatus == "Approved")
+                {
+                    <div class="alert alert-success">
+                        Your repair shop is verified.
+                    </div>
+                }
+                else if (Model.VerificationStatus == "Rejected")
+                {
+                    <div class="alert alert-danger">
+                        Your shop registration was rejected.
+                        Please contact the Admin.
+                    </div>
+                }
+
+            </div>
+        </div>
+
+        <div class="row g-3">
+
+            @foreach (var feature in new[]
+            {
+                "Nearby Repair Requests",
+                "My Quotations",
+                "Appointments",
+                "Repair History"
+            })
+            {
+                <div class="col-md-3">
+
+                    <div class="card shadow-sm h-100">
+
+                        <div class="card-body text-center">
+
+                            <h5>@feature</h5>
+
+                            <button class="btn btn-secondary"
+                                    disabled>
+
+                                @(Model.IsShopApproved
+                                    ? "Coming Soon"
+                                    : "Approval Required")
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+
+</div>

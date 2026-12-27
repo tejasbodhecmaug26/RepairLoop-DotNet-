@@ -1,0 +1,209 @@
+﻿@model List<RepairLoop.ViewModels.AdminUserViewModel>
+
+@{
+    ViewData["Title"] = "Manage Users";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between
+        align-items-center mb-4">
+
+        <h2 class="text-success fw-bold">
+            Manage Users
+        </h2>
+
+        <a asp-controller="Admin"
+           asp-action="Dashboard"
+           class="btn btn-outline-success">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+    <!-- Success Message -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    <!-- Error Message -->
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
+    <!-- User Statistics -->
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+            <div class="card border-primary shadow-sm">
+                <div class="card-body text-center">
+                    <h5>Total Users</h5>
+                    <h2 class="text-primary">
+                        @Model.Count
+                    </h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-success shadow-sm">
+                <div class="card-body text-center">
+                    <h5>Active Users</h5>
+                    <h2 class="text-success">
+                        @Model.Count(u => u.IsActive)
+                    </h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-danger shadow-sm">
+                <div class="card-body text-center">
+                    <h5>Blocked Users</h5>
+                    <h2 class="text-danger">
+                        @Model.Count(u => !u.IsActive)
+                    </h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Users Table -->
+
+    <div class="card shadow-sm">
+
+        <div class="card-header bg-success text-white">
+            Registered Users
+        </div>
+
+        <div class="card-body">
+
+            @if (Model.Count == 0)
+            {
+                <div class="alert alert-info">
+                    No registered users found.
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+
+                    <table class="table table-bordered
+                        table-hover align-middle">
+
+                        <thead class="table-success">
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Mobile Number</th>
+                                <th>Role</th>
+                                <th>Registered On (UTC)</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var user in Model)
+                            {
+                                <tr>
+
+                                    <td>@user.UserId</td>
+
+                                    <td>@user.Name</td>
+
+                                    <td>@user.Email</td>
+
+                                    <td>@user.MobileNumber</td>
+
+                                    <td>
+                                        @string.Join(", ", user.Roles)
+                                    </td>
+
+                                    <td>
+                                        @user.CreatedAt.ToString("dd MMM yyyy")
+                                    </td>
+
+                                    <td>
+                                        @if (user.IsActive)
+                                        {
+                                            <span class="badge bg-success">
+                                                Active
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-danger">
+                                                Blocked
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <td>
+
+                                        @if (user.IsActive)
+                                        {
+                                            <form asp-controller="Admin"
+                                                  asp-action="BlockUser"
+                                                  method="post"
+                                                  asp-antiforgery="true">
+
+                                                <input type="hidden"
+                                                       name="userId"
+                                                       value="@user.UserId" />
+
+                                                <button type="submit"
+                                                        class="btn btn-danger btn-sm"
+                                                        onclick="return confirm('Are you sure you want to block this user?');">
+                                                    Block
+                                                </button>
+
+                                            </form>
+                                        }
+                                        else
+                                        {
+                                            <form asp-controller="Admin"
+                                                  asp-action="ActivateUser"
+                                                  method="post"
+                                                  asp-antiforgery="true">
+
+                                                <input type="hidden"
+                                                       name="userId"
+                                                       value="@user.UserId" />
+
+                                                <button type="submit"
+                                                        class="btn btn-success btn-sm"
+                                                        onclick="return confirm('Are you sure you want to activate this user?');">
+                                                    Activate
+                                                </button>
+
+                                            </form>
+                                        }
+
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</div>

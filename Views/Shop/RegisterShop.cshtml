@@ -1,0 +1,219 @@
+﻿@model RepairLoop.ViewModels.RepairShopViewModel
+
+@{
+    ViewData["Title"] = "Register Repair Shop";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow-sm mx-auto"
+         style="max-width: 850px;">
+
+        <div class="card-header bg-success text-white">
+
+            <h3 class="mb-0">
+                Register Repair Shop
+            </h3>
+
+        </div>
+
+        <div class="card-body p-4">
+
+            <form asp-controller="Shop"
+                  asp-action="RegisterShop"
+                  method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger"></div>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+
+                        <label asp-for="ShopName"
+                               class="form-label">
+                            Shop Name
+                        </label>
+
+                        <input asp-for="ShopName"
+                               class="form-control"
+                               required maxlength="100" />
+
+                        <span asp-validation-for="ShopName"
+                              class="text-danger"></span>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label asp-for="MobileNumber"
+                               class="form-label">
+                            Shop Mobile Number
+                        </label>
+
+                        <input asp-for="MobileNumber"
+                               class="form-control"
+                               type="tel"
+                               maxlength="10"
+                               pattern="[6-9][0-9]{9}"
+                               required />
+
+                        <span asp-validation-for="MobileNumber"
+                              class="text-danger"></span>
+
+                    </div>
+
+                    <div class="col-12">
+
+                        <label asp-for="Address"
+                               class="form-label"></label>
+
+                        <textarea asp-for="Address"
+                                  class="form-control"
+                                  rows="3"
+                                  required
+                                  minlength="10"
+                                  maxlength="250"></textarea>
+
+                        <span asp-validation-for="Address"
+                              class="text-danger"></span>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <label asp-for="City"
+                               class="form-label"></label>
+
+                        <input asp-for="City"
+                               class="form-control"
+                               required maxlength="50" />
+
+                        <span asp-validation-for="City"
+                              class="text-danger"></span>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <label asp-for="State"
+                               class="form-label"></label>
+
+                        <input asp-for="State"
+                               class="form-control"
+                               required maxlength="50" />
+
+                        <span asp-validation-for="State"
+                              class="text-danger"></span>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <label asp-for="PinCode"
+                               class="form-label">
+                            PIN Code
+                        </label>
+
+                        <input asp-for="PinCode"
+                               class="form-control"
+                               maxlength="6"
+                               pattern="[1-9][0-9]{5}"
+                               required />
+
+                        <span asp-validation-for="PinCode"
+                              class="text-danger"></span>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label asp-for="Latitude"
+                               class="form-label"></label>
+
+                        <input asp-for="Latitude"
+                               type="number"
+                               step="any"
+                               min="-90"
+                               max="90"
+                               class="form-control"
+                               required />
+
+                        <span asp-validation-for="Latitude"
+                              class="text-danger"></span>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label asp-for="Longitude"
+                               class="form-label"></label>
+
+                        <input asp-for="Longitude"
+                               type="number"
+                               step="any"
+                               min="-180"
+                               max="180"
+                               class="form-control"
+                               required />
+
+                        <span asp-validation-for="Longitude"
+                              class="text-danger"></span>
+
+                    </div>
+
+                    <div class="col-12">
+
+                        <label asp-for="Specialization"
+                               class="form-label"></label>
+
+                        <input asp-for="Specialization"
+                               class="form-control"
+                               placeholder="Mobile, Laptop, Electronics"
+                               required maxlength="250" />
+
+                        <span asp-validation-for="Specialization"
+                              class="text-danger"></span>
+
+                    </div>
+
+                    <div class="col-12">
+
+                        <label asp-for="Description"
+                               class="form-label"></label>
+
+                        <textarea asp-for="Description"
+                                  class="form-control"
+                                  rows="3"
+                                  maxlength="500"></textarea>
+
+                        <span asp-validation-for="Description"
+                              class="text-danger"></span>
+
+                    </div>
+
+                </div>
+
+                <div class="alert alert-info mt-4">
+                    Your repair shop will require Admin approval
+                    before accepting repair requests.
+                </div>
+
+                <button type="submit"
+                        class="btn btn-success">
+                    Register Repair Shop
+                </button>
+
+                <a asp-controller="Shop"
+                   asp-action="Dashboard"
+                   class="btn btn-outline-secondary">
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>

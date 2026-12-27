@@ -1,0 +1,185 @@
+﻿@model RepairLoop.ViewModels.LoginViewModel
+
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-6 col-lg-5">
+
+            <div class="card shadow border-0">
+
+                <div class="card-header bg-success text-white text-center py-4">
+
+                    <h2>RepairLoop</h2>
+
+                    <p class="mb-0">
+                        Repair Before You Replace
+                    </p>
+
+                </div>
+
+                <div class="card-body p-4">
+
+                    <h3 class="text-center mb-2">
+                        Welcome Back
+                    </h3>
+
+                    <p class="text-muted text-center mb-4">
+                        Login to your RepairLoop account
+                    </p>
+
+                    @if (TempData["SuccessMessage"] != null)
+                    {
+                        <div class="alert alert-success">
+                            @TempData["SuccessMessage"]
+                        </div>
+                    }
+
+                    <form asp-controller="Auth"
+                          asp-action="Login"
+                          method="post">
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="text-danger mb-3">
+                        </div>
+
+                        <!-- Email Address -->
+
+                        <div class="mb-3">
+
+                            <label asp-for="Email"
+                                   class="form-label">
+                                Email Address
+                            </label>
+
+                            <input asp-for="Email"
+                                   type="email"
+                                   class="form-control"
+                                   maxlength="254"
+                                   autocomplete="email"
+                                   placeholder="Enter your email"
+                                   required />
+
+                            <span asp-validation-for="Email"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+                        <!-- Password -->
+
+                        <div class="mb-3">
+
+                            <label asp-for="Password"
+                                   class="form-label">
+                                Password
+                            </label>
+
+                            <div class="input-group">
+
+                                <input asp-for="Password"
+                                       type="password"
+                                       class="form-control"
+                                       maxlength="100"
+                                       autocomplete="current-password"
+                                       placeholder="Enter your password"
+                                       required />
+
+                                <button type="button"
+                                        id="togglePassword"
+                                        class="btn btn-outline-secondary">
+                                    Show
+                                </button>
+
+                            </div>
+
+                            <span asp-validation-for="Password"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+                        <!-- Remember Me -->
+
+                        <div class="form-check mb-4">
+
+                            <input asp-for="RememberMe"
+                                   class="form-check-input" />
+
+                            <label asp-for="RememberMe"
+                                   class="form-check-label">
+                                Remember Me
+                            </label>
+
+                        </div>
+
+                        <!-- Login Button -->
+
+                        <button type="submit"
+                                class="btn btn-success w-100">
+                            Login
+                        </button>
+
+                    </form>
+
+                    <div class="text-center mt-3">
+
+                        Don't have an account?
+
+                        <a asp-controller="Auth"
+                           asp-action="Register"
+                           class="text-success fw-bold">
+                            Register
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", () => {
+
+            const password =
+                document.getElementById("Password");
+
+            const togglePassword =
+                document.getElementById("togglePassword");
+
+            if (!(password instanceof HTMLInputElement) ||
+                !(togglePassword instanceof HTMLButtonElement)) {
+
+                return;
+            }
+
+            togglePassword.addEventListener("click", () => {
+
+                const show =
+                    password.type === "password";
+
+                password.type =
+                    show ? "text" : "password";
+
+                togglePassword.textContent =
+                    show ? "Hide" : "Show";
+
+            });
+
+        });
+
+    </script>
+}
