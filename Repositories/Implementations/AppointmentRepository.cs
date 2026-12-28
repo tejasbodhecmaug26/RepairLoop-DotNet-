@@ -99,16 +99,8 @@ namespace RepairLoop.Repositories.Implementations
 
                 return true;
             }
-            catch (SqlException ex)
-                when (ex.Number == 1205)
-            {
-                return false;
-            }
-            catch (DbUpdateException ex)
-                when (ex.InnerException is SqlException sql &&
-                    (sql.Number == 1205 ||
-                     sql.Number == 2601 ||
-                     sql.Number == 2627))
+            catch (Exception ex)
+                when (RepairLoopIntegrity.IsConcurrencyOrUniqueConflict(ex))
             {
                 return false;
             }
