@@ -1,13 +1,10 @@
 using Microsoft.EntityFrameworkCore;
-using Microsoft.AspNetCore.Authentication;
-using Microsoft.AspNetCore.Authentication.Cookies;
-using System.Security.Claims;
 using RepairLoop.Data;
 using RepairLoop.Helpers;
-using RepairLoop.Repositories.Interfaces;
 using RepairLoop.Repositories.Implementations;
-using RepairLoop.Services.Interfaces;
+using RepairLoop.Repositories.Interfaces;
 using RepairLoop.Services.Implementations;
+using RepairLoop.Services.Interfaces;
 
 namespace RepairLoop
 {
@@ -17,93 +14,88 @@ namespace RepairLoop
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            builder.Services.AddControllersWithViews();
+            // MVC, Authentication and Security
+
+            builder.Services.AddRepairLoopSecurity();
+
+            // Database Connection
 
             builder.Services.AddDbContext<ApplicationDbContext>(
-                options => options.UseSqlServer(
-                    builder.Configuration.GetConnectionString(
-                        "DefaultConnection")));
+                options =>
+                    options.UseSqlServer(
+                        builder.Configuration.GetConnectionString(
+                            "DefaultConnection")));
 
             // Authentication
+
             builder.Services.AddScoped<IAuthRepository, AuthRepository>();
+
             builder.Services.AddScoped<IAuthService, AuthService>();
+
             builder.Services.AddScoped<PasswordHelper>();
 
             // Admin
+
             builder.Services.AddScoped<IAdminRepository, AdminRepository>();
+
             builder.Services.AddScoped<IAdminService, AdminService>();
 
-            // Shop Owner
+            // Repair Shop
+
             builder.Services.AddScoped<IShopRepository, ShopRepository>();
+
             builder.Services.AddScoped<IShopService, ShopService>();
 
-            builder.Services.AddAuthentication(
-                CookieAuthenticationDefaults.AuthenticationScheme)
-                .AddCookie(options =>
-                {
-                    options.LoginPath = "/Auth/Login";
-                    options.AccessDeniedPath = "/Auth/AccessDenied";
+            // Customer
 
-                    options.Cookie.Name = "RepairLoop.Auth";
-                    options.Cookie.HttpOnly = true;
+            builder.Services.AddScoped<ICustomerRepository, CustomerRepository>();
 
-                    options.Cookie.SecurePolicy =
-                        CookieSecurePolicy.Always;
+            builder.Services.AddScoped<ICustomerService, CustomerService>();
 
-                    options.Cookie.SameSite = SameSiteMode.Lax;
+            // Nearby Repair Shops
 
-                    options.ExpireTimeSpan =
-                        TimeSpan.FromMinutes(30);
+            builder.Services.AddScoped<INearbyShopRepository, NearbyShopRepository>();
 
-                    options.SlidingExpiration = true;
+            builder.Services.AddScoped<INearbyShopService, NearbyShopService>();
 
-                    options.Events.OnValidatePrincipal =
-                        async context =>
-                        {
-                            var userIdValue = context.Principal?
-                                .FindFirst(ClaimTypes.NameIdentifier)?
-                                .Value;
+            // Nearby Repair Requests
 
-                            if (!int.TryParse(
-                                userIdValue, out int userId))
-                            {
-                                context.RejectPrincipal();
+            builder.Services.AddScoped<IShopRequestRepository, ShopRequestRepository>();
 
-                                await context.HttpContext.SignOutAsync(
-                                    CookieAuthenticationDefaults
-                                        .AuthenticationScheme);
+            builder.Services.AddScoped<IShopRequestService, ShopRequestService>();
 
-                                return;
-                            }
+            // Quotations
 
-                            var dbContext = context.HttpContext
-                                .RequestServices
-                                .GetRequiredService<ApplicationDbContext>();
+            builder.Services.AddScoped<IQuotationRepository, QuotationRepository>();
 
-                            bool isActive = await dbContext.Users
-                                .AsNoTracking()
-                                .AnyAsync(u =>
-                                    u.UserId == userId &&
-                                    u.IsActive);
+            builder.Services.AddScoped<IQuotationService, QuotationService>();
 
-                            if (!isActive)
-                            {
-                                context.RejectPrincipal();
+            // Appointments
 
-                                await context.HttpContext.SignOutAsync(
-                                    CookieAuthenticationDefaults
-                                        .AuthenticationScheme);
-                            }
-                        };
-                });
+            builder.Services.AddScoped<IAppointmentRepository, AppointmentRepository>();
 
-            builder.Services.AddAuthorization();
+            builder.Services.AddScoped<IAppointmentService, AppointmentService>();
+
+            // Repair Tracking and History
+
+            builder.Services.AddScoped<IRepairTrackingRepository, RepairTrackingRepository>();
+
+            builder.Services.AddScoped<IRepairTrackingService, RepairTrackingService>();
+
+            // Admin Reports
+
+            builder.Services.AddScoped<IReportRepository, ReportRepository>();
+
+            builder.Services.AddScoped<IReportService, ReportService>();
 
             var app = builder.Build();
+
+            // Middleware
 
             if (!app.Environment.IsDevelopment())
             {
                 app.UseExceptionHandler("/Home/Error");
+
                 app.UseHsts();
             }
 
@@ -111,11 +103,15 @@ namespace RepairLoop
 
             app.UseRouting();
 
+            app.UseRateLimiter();
+
             app.UseAuthentication();
 
             app.UseAuthorization();
 
             app.MapStaticAssets();
+
+            // Default Routing
 
             app.MapControllerRoute(
                 name: "default",

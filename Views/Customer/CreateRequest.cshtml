@@ -1,0 +1,42 @@
+﻿@model RepairLoop.ViewModels.RepairRequestViewModel
+
+@{
+    ViewData["Title"] = "Create Repair Request";
+}
+
+<div class="container py-4">
+
+    <div class="card shadow-sm p-4">
+
+        <h2>Create Repair Request</h2>
+        <hr />
+
+        <form asp-action="CreateRequest" method="post">
+
+            <partial name="_RequestFields" model="Model" />
+
+            <partial name="_LocationPicker" />
+
+            <div class="mt-4">
+
+                <button type="submit" class="btn btn-success">
+                    Submit Request
+                </button>
+
+                <a asp-action="Dashboard"
+                   class="btn btn-secondary">
+                    Back
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <partial name="_MapAssets" />
+}

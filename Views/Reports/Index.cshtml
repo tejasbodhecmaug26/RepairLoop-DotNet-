@@ -1,0 +1,166 @@
+﻿@model RepairLoop.ViewModels.AdminReportViewModel
+
+@{
+    ViewData["Title"] = "Admin Reports";
+}
+
+<div class="container py-4">
+
+    <h2 class="text-success fw-bold">
+        RepairLoop Reports
+    </h2>
+
+    <a asp-controller="Admin"
+       asp-action="Dashboard"
+       class="btn btn-secondary mb-3">
+        Back to Dashboard
+    </a>
+
+    <div class="card shadow-sm p-4 mb-4">
+
+        <form asp-action="Index" method="get">
+
+            <div class="row g-3 align-items-end">
+
+                <div class="col-md-4">
+
+                    <label>From Date</label>
+
+                    <input asp-for="FromDate"
+                           asp-format="{0:yyyy-MM-dd}"
+                           type="date"
+                           class="form-control"
+                           required />
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <label>To Date</label>
+
+                    <input asp-for="ToDate"
+                           asp-format="{0:yyyy-MM-dd}"
+                           type="date"
+                           class="form-control"
+                           required />
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <button type="submit"
+                            class="btn btn-success">
+                        Generate Report
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    @if (Model.ErrorMessage != null)
+    {
+        <div class="alert alert-danger">
+            @Model.ErrorMessage
+        </div>
+    }
+
+    @if (Model.HasResults)
+    {
+        <div class="row g-3 mb-4">
+
+            <div class="col-md">
+                <div class="card shadow-sm p-3 h-100">
+                    <h6>Repair Requests Created</h6>
+                    <h2>@Model.TotalRequests</h2>
+                </div>
+            </div>
+
+            <div class="col-md">
+                <div class="card shadow-sm p-3 h-100">
+                    <h6>Quotations Submitted</h6>
+                    <h2>@Model.TotalQuotations</h2>
+                </div>
+            </div>
+
+            <div class="col-md">
+                <div class="card shadow-sm p-3 h-100">
+                    <h6>Bookings Created</h6>
+                    <h2>@Model.TotalAppointments</h2>
+                </div>
+            </div>
+
+            <div class="col-md">
+                <div class="card shadow-sm p-3 h-100">
+                    <h6>Completed Repairs</h6>
+                    <h2 class="text-success">
+                        @Model.CompletedRepairs
+                    </h2>
+                </div>
+            </div>
+
+            <div class="col-md">
+                <div class="card shadow-sm p-3 h-100">
+                    <h6>Total Repair Value</h6>
+                    <h3 class="text-success">
+                        ₹@Model.TotalRepairValue.ToString("N2")
+                    </h3>
+                </div>
+            </div>
+
+        </div>
+
+        <h4>Shop-wise Completed Repairs</h4>
+
+        @if (Model.ShopReports.Count == 0)
+        {
+            <div class="alert alert-info">
+                No completed repairs in the selected date range.
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Shop ID</th>
+                            <th>Shop Name</th>
+                            <th>Completed Repairs</th>
+                            <th>Total Repair Value</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var shop in Model.ShopReports)
+                        {
+                            <tr>
+
+                                <td>@shop.ShopId</td>
+
+                                <td>@shop.ShopName</td>
+
+                                <td>@shop.CompletedRepairs</td>
+
+                                <td>
+                                    ₹@shop.TotalRepairValue.ToString("N2")
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+        }
+    }
+
+</div>

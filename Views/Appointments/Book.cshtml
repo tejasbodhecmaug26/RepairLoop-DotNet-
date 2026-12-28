@@ -1,0 +1,91 @@
+﻿@model RepairLoop.ViewModels.AppointmentBookingViewModel
+
+@using RepairLoop.Helpers
+
+@{
+    ViewData["Title"] = "Book Appointment";
+
+    var today = DateOnly.FromDateTime(
+        AppointmentRules.NowIndia);
+}
+
+<div class="container py-4">
+
+    <div class="card shadow-sm p-4">
+
+        <h2>Book Appointment</h2>
+
+        <hr />
+
+        <p><strong>Repair Shop:</strong> @Model.ShopName</p>
+
+        <p><strong>Device:</strong> @Model.DeviceName</p>
+
+        <h4 class="text-success">
+            ₹@Model.Price.ToString("N2")
+        </h4>
+
+        <form asp-action="Book" method="post">
+
+            <input asp-for="QuotationId" type="hidden" />
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger"></div>
+
+            <div class="mb-3">
+
+                <label asp-for="AppointmentDate"></label>
+
+                <input asp-for="AppointmentDate"
+                       type="date"
+                       min="@today.ToString("yyyy-MM-dd")"
+                       max="@today.AddDays(30).ToString("yyyy-MM-dd")"
+                       class="form-control" />
+
+                <span asp-validation-for="AppointmentDate"
+                      class="text-danger"></span>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label asp-for="AppointmentTime"></label>
+
+                <input asp-for="AppointmentTime"
+                       asp-format="{0:HH:mm}"
+                       type="time"
+                       min="09:00"
+                       max="17:30"
+                       step="1800"
+                       class="form-control" />
+
+                <span asp-validation-for="AppointmentTime"
+                      class="text-danger"></span>
+
+                <small class="text-muted">
+                    30-minute appointment slots,
+                    9 AM to 5:30 PM (IST).
+                </small>
+
+            </div>
+
+            <button type="submit"
+                    class="btn btn-success">
+                Confirm Booking
+            </button>
+
+            <a asp-controller="Customer"
+               asp-action="MyRequests"
+               class="btn btn-secondary">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

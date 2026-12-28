@@ -1,5 +1,8 @@
 ﻿@model RepairLoop.ViewModels.RepairShopViewModel
 
+@using RepairLoop.Helpers
+@using Microsoft.AspNetCore.Mvc.Rendering
+
 @{
     ViewData["Title"] = "Register Repair Shop";
 }
@@ -31,9 +34,7 @@
                     <div class="col-md-6">
 
                         <label asp-for="ShopName"
-                               class="form-label">
-                            Shop Name
-                        </label>
+                               class="form-label"></label>
 
                         <input asp-for="ShopName"
                                class="form-control"
@@ -47,9 +48,7 @@
                     <div class="col-md-6">
 
                         <label asp-for="MobileNumber"
-                               class="form-label">
-                            Shop Mobile Number
-                        </label>
+                               class="form-label"></label>
 
                         <input asp-for="MobileNumber"
                                class="form-control"
@@ -82,26 +81,19 @@
 
                     <div class="col-md-4">
 
-                        <label asp-for="City"
-                               class="form-label"></label>
-
-                        <input asp-for="City"
-                               class="form-control"
-                               required maxlength="50" />
-
-                        <span asp-validation-for="City"
-                              class="text-danger"></span>
-
-                    </div>
-
-                    <div class="col-md-4">
-
                         <label asp-for="State"
                                class="form-label"></label>
 
-                        <input asp-for="State"
-                               class="form-control"
-                               required maxlength="50" />
+                        <select asp-for="State"
+                                asp-items="@(new SelectList(DropdownOptions.States))"
+                                class="form-select"
+                                required>
+
+                            <option value="">
+                                -- Select State --
+                            </option>
+
+                        </select>
 
                         <span asp-validation-for="State"
                               class="text-danger"></span>
@@ -110,18 +102,74 @@
 
                     <div class="col-md-4">
 
+                        <label asp-for="City"
+                               class="form-label"></label>
+
+                        <select asp-for="City"
+                                asp-items="@(new SelectList(DropdownOptions.Cities))"
+                                class="form-select"
+                                required>
+
+                            <option value="">
+                                -- Select City --
+                            </option>
+
+                        </select>
+
+                        <span asp-validation-for="City"
+                              class="text-danger"></span>
+
+                    </div>
+
+                    <div class="col-md-4">
+
                         <label asp-for="PinCode"
-                               class="form-label">
-                            PIN Code
-                        </label>
+                               class="form-label"></label>
 
                         <input asp-for="PinCode"
                                class="form-control"
                                maxlength="6"
+                               inputmode="numeric"
                                pattern="[1-9][0-9]{5}"
                                required />
 
                         <span asp-validation-for="PinCode"
+                              class="text-danger"></span>
+
+                    </div>
+
+                    <div class="col-12">
+
+                        <label asp-for="Specialization"
+                               class="form-label"></label>
+
+                        <select asp-for="Specialization"
+                                asp-items="@(new SelectList(DropdownOptions.Specializations))"
+                                class="form-select"
+                                required>
+
+                            <option value="">
+                                -- Select Specialization --
+                            </option>
+
+                        </select>
+
+                        <span asp-validation-for="Specialization"
+                              class="text-danger"></span>
+
+                    </div>
+
+                    <div class="col-12">
+
+                        <label asp-for="Description"
+                               class="form-label"></label>
+
+                        <textarea asp-for="Description"
+                                  class="form-control"
+                                  rows="3"
+                                  maxlength="500"></textarea>
+
+                        <span asp-validation-for="Description"
                               class="text-danger"></span>
 
                     </div>
@@ -162,41 +210,15 @@
 
                     </div>
 
-                    <div class="col-12">
-
-                        <label asp-for="Specialization"
-                               class="form-label"></label>
-
-                        <input asp-for="Specialization"
-                               class="form-control"
-                               placeholder="Mobile, Laptop, Electronics"
-                               required maxlength="250" />
-
-                        <span asp-validation-for="Specialization"
-                              class="text-danger"></span>
-
-                    </div>
-
-                    <div class="col-12">
-
-                        <label asp-for="Description"
-                               class="form-label"></label>
-
-                        <textarea asp-for="Description"
-                                  class="form-control"
-                                  rows="3"
-                                  maxlength="500"></textarea>
-
-                        <span asp-validation-for="Description"
-                              class="text-danger"></span>
-
-                    </div>
-
                 </div>
 
+                <partial name="_LocationPicker" />
+
                 <div class="alert alert-info mt-4">
+
                     Your repair shop will require Admin approval
                     before accepting repair requests.
+
                 </div>
 
                 <button type="submit"
@@ -217,3 +239,8 @@
     </div>
 
 </div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <partial name="_MapAssets" />
+}

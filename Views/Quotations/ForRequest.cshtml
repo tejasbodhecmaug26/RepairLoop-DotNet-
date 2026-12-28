@@ -1,0 +1,108 @@
+﻿@model RepairLoop.ViewModels.CustomerQuotationsViewModel
+
+@{
+    ViewData["Title"] = "Compare Quotations";
+}
+
+<div class="container py-4">
+
+    <h2>Compare Quotations</h2>
+
+    <p class="text-muted">
+        Request #@Model.RequestId — @Model.DeviceName
+    </p>
+
+    <a asp-controller="Customer"
+       asp-action="MyRequests"
+       class="btn btn-secondary mb-3">
+        Back to My Requests
+    </a>
+
+    @if (Model.RequestStatus == "Booked")
+    {
+        <div class="alert alert-info">
+
+            A booking already exists for this request.
+
+            <a asp-controller="Appointments"
+               asp-action="MyAppointments">
+                View Appointments
+            </a>
+
+        </div>
+    }
+
+    @if (Model.Quotations.Count == 0)
+    {
+        <div class="alert alert-info">
+            No quotations received yet.
+        </div>
+    }
+    else
+    {
+        <p class="text-muted">
+            Quotations sorted by lowest price.
+        </p>
+
+        <div class="row g-3">
+
+            @foreach (var quotation in Model.Quotations)
+            {
+                <div class="col-md-4">
+
+                    <div class="card shadow-sm h-100 p-4">
+
+                        <h4>@quotation.ShopName</h4>
+
+                        <h2 class="text-success">
+                            ₹@quotation.Price.ToString("N2")
+                        </h2>
+
+                        <hr />
+
+                        <p>
+                            <strong>Repair Time:</strong>
+                            @quotation.EstimatedDays days
+                        </p>
+
+                        <p>
+                            <strong>Warranty:</strong>
+                            @quotation.WarrantyDays days
+                        </p>
+
+                        <p>
+                            <strong>Remarks:</strong>
+                            @quotation.Remarks
+                        </p>
+
+                        <p>
+                            <strong>Status:</strong>
+                            @quotation.Status
+                        </p>
+
+                        @if (!quotation.ShopAvailable)
+                        {
+                            <div class="alert alert-warning">
+                                This shop is currently unavailable.
+                            </div>
+                        }
+                        else if (Model.RequestStatus == "Open" &&
+                                 quotation.Status == "Pending")
+                        {
+                            <a asp-controller="Appointments"
+                               asp-action="Book"
+                               asp-route-quotationId="@quotation.QuotationId"
+                               class="btn btn-success">
+                                Select &amp; Book Appointment
+                            </a>
+                        }
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+
+</div>

@@ -1,0 +1,61 @@
+﻿@model RepairLoop.ViewModels.CustomerRequestViewModel
+
+@{
+    ViewData["Title"] = "Request Details";
+}
+
+<div class="container py-4">
+
+    <div class="card shadow-sm p-4">
+
+        <h2>Repair Request #@Model.RequestId</h2>
+        <hr />
+
+        <p><strong>Device:</strong> @Model.DeviceType</p>
+
+        <p><strong>Brand:</strong> @Model.Brand</p>
+
+        <p><strong>Model:</strong> @Model.DeviceModel</p>
+
+        <p><strong>Issue:</strong> @Model.IssueType</p>
+
+        <p><strong>Description:</strong> @Model.Description</p>
+
+        <p><strong>City:</strong> @Model.City</p>
+
+        <p><strong>PIN Code:</strong> @Model.PinCode</p>
+
+        <p><strong>Latitude:</strong> @Model.Latitude</p>
+
+        <p><strong>Longitude:</strong> @Model.Longitude</p>
+
+        <p><strong>Status:</strong> @Model.Status</p>
+
+        <p><strong>Quotations:</strong> @Model.QuotationCount</p>
+
+        <p>
+            <strong>Created:</strong>
+            @Model.CreatedAt.ToLocalTime().ToString("dd MMM yyyy")
+        </p>
+
+        <div>
+
+            <a asp-action="MyRequests"
+               class="btn btn-secondary">
+                Back
+            </a>
+
+            @if (Model.CanEdit)
+            {
+                <a asp-action="EditRequest"
+                   asp-route-id="@Model.RequestId"
+                   class="btn btn-warning">
+                    Edit Request
+                </a>
+            }
+
+        </div>
+
+    </div>
+
+</div>

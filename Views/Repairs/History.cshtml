@@ -1,0 +1,104 @@
+﻿@model RepairLoop.ViewModels.RepairHistoryListViewModel
+
+@{
+    ViewData["Title"] = "Repair History";
+
+    string dashboardController =
+        Model.IsShopOwner ? "Shop" : "Customer";
+}
+
+<div class="container py-4">
+
+    <h2>Repair History</h2>
+
+    <a asp-controller="@dashboardController"
+       asp-action="Dashboard"
+       class="btn btn-secondary mb-3">
+        Back to Dashboard
+    </a>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (Model.History.Count == 0)
+    {
+        <div class="alert alert-info">
+            No completed repairs found.
+        </div>
+    }
+    else
+    {
+        <div class="row g-3">
+
+            @foreach (var item in Model.History)
+            {
+                <div class="col-md-6">
+
+                    <div class="card shadow-sm h-100 p-4">
+
+                        <span class="badge bg-success mb-3">
+                            Repair Completed
+                        </span>
+
+                        <h4>@item.DeviceName</h4>
+
+                        <p>
+                            <strong>Shop:</strong>
+                            @item.ShopName
+                        </p>
+
+                        <p>
+                            <strong>Repair Details:</strong>
+                            @item.RepairDetails
+                        </p>
+
+                        <h4 class="text-success">
+                            ₹@item.FinalCost.ToString("N2")
+                        </h4>
+
+                        <p>
+                            <strong>Completed On:</strong>
+                            @item.CompletedAt.AddMinutes(330).ToString("dd MMM yyyy")
+                        </p>
+
+                        @if (item.WarrantyExpiryDate.HasValue)
+                        {
+                            <p>
+                                <strong>Warranty Expiry:</strong>
+
+                                @item.WarrantyExpiryDate.Value.ToString("dd MMM yyyy")
+                            </p>
+
+                            @if (item.IsWarrantyActive)
+                            {
+                                <span class="badge bg-success">
+                                    Warranty Active
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">
+                                    Warranty Expired
+                                </span>
+                            }
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">
+                                No Warranty
+                            </span>
+                        }
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+
+</div>

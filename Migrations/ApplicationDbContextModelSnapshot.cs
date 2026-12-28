@@ -58,7 +58,8 @@ namespace RepairLoop.Migrations
 
                     b.HasKey("AppointmentId");
 
-                    b.HasIndex("QuotationId");
+                    b.HasIndex("QuotationId")
+                        .IsUnique();
 
                     b.ToTable("Appointments", null, t =>
                         {
@@ -107,9 +108,10 @@ namespace RepairLoop.Migrations
 
                     b.HasKey("QuotationId");
 
-                    b.HasIndex("RequestId");
-
                     b.HasIndex("ShopId");
+
+                    b.HasIndex("RequestId", "ShopId")
+                        .IsUnique();
 
                     b.ToTable("Quotations", null, t =>
                         {
@@ -297,7 +299,8 @@ namespace RepairLoop.Migrations
 
                     b.HasKey("ShopId");
 
-                    b.HasIndex("OwnerId");
+                    b.HasIndex("OwnerId")
+                        .IsUnique();
 
                     b.ToTable("RepairShops", null, t =>
                         {

@@ -1,0 +1,90 @@
+﻿@model RepairLoop.ViewModels.RepairCompletionViewModel
+
+@{
+    ViewData["Title"] = "Complete Repair";
+}
+
+<div class="container py-4">
+
+    <div class="card shadow-sm p-4">
+
+        <h2>Complete Repair</h2>
+
+        <hr />
+
+        <p>
+            <strong>Device:</strong>
+            @Model.DeviceName
+        </p>
+
+        <p>
+            <strong>Agreed Price:</strong>
+            ₹@Model.AgreedPrice.ToString("N2")
+        </p>
+
+        <p>
+            <strong>Warranty:</strong>
+            @Model.WarrantyDays days
+        </p>
+
+        <form asp-action="Complete" method="post">
+
+            <input asp-for="AppointmentId" type="hidden" />
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger"></div>
+
+            <div class="mb-3">
+
+                <label asp-for="RepairDetails"></label>
+
+                <textarea asp-for="RepairDetails"
+                          rows="4"
+                          class="form-control"
+                          placeholder="Describe the repair performed"></textarea>
+
+                <span asp-validation-for="RepairDetails"
+                      class="text-danger"></span>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label asp-for="FinalCost"></label>
+
+                <input asp-for="FinalCost"
+                       type="number"
+                       min="0.01"
+                       step="0.01"
+                       class="form-control" />
+
+                <span asp-validation-for="FinalCost"
+                      class="text-danger"></span>
+
+            </div>
+
+            <div class="alert alert-info">
+                Repair history and warranty expiry will
+                be recorded automatically.
+            </div>
+
+            <button type="submit"
+                    class="btn btn-success">
+                Complete Repair
+            </button>
+
+            <a asp-controller="Appointments"
+               asp-action="ShopAppointments"
+               class="btn btn-secondary">
+                Back
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

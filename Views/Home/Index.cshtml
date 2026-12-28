@@ -1,8 +1,183 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Repair Before You Replace";
+
+    bool isLoggedIn =
+        User.Identity?.IsAuthenticated == true;
+
+    string dashboardController =
+        User.IsInRole("Admin") ? "Admin" :
+        User.IsInRole("ShopOwner") ? "Shop" :
+        "Customer";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="rl-hero">
+
+    <div class="row align-items-center g-4">
+
+        <div class="col-lg-7">
+
+            <h1 class="rl-hero-title">
+                Repair Before You Replace.
+            </h1>
+
+            <p class="rl-hero-description text-muted mt-3">
+
+                Connect with verified repair shops,
+                compare quotations, book appointments
+                and track your device repairs.
+
+            </p>
+
+            <div class="d-flex flex-wrap gap-3 mt-4">
+
+                @if (isLoggedIn)
+                {
+                    <a asp-controller="@dashboardController"
+                       asp-action="Dashboard"
+                       class="btn btn-success">
+                        Go to Dashboard
+                    </a>
+                }
+                else
+                {
+                    <a asp-controller="Auth"
+                       asp-action="Register"
+                       class="btn btn-success">
+                        Get Started
+                    </a>
+
+                    <a asp-controller="Auth"
+                       asp-action="Login"
+                       class="btn btn-outline-secondary">
+                        Login
+                    </a>
+                }
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-5">
+
+            <div class="card shadow-sm">
+
+                <div class="card-body">
+
+                    <h4>How RepairLoop Works</h4>
+
+                    <div class="rl-journey-step">
+
+                        <strong>Submit Repair Request</strong>
+
+                        <p class="small text-muted mb-0">
+                            Describe your device problem.
+                        </p>
+
+                    </div>
+
+                    <div class="rl-journey-step">
+
+                        <strong>Compare Quotations</strong>
+
+                        <p class="small text-muted mb-0">
+                            Compare prices and repair timelines.
+                        </p>
+
+                    </div>
+
+                    <div class="rl-journey-step">
+
+                        <strong>Book Appointment</strong>
+
+                        <p class="small text-muted mb-0">
+                            Choose your preferred shop and time.
+                        </p>
+
+                    </div>
+
+                    <div class="rl-journey-step">
+
+                        <strong>Track Repair</strong>
+
+                        <p class="small text-muted mb-0">
+                            View repair status, history and warranty.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="rl-section">
+
+    <h2 class="mb-4">Why RepairLoop?</h2>
+
+    <div class="row g-3">
+
+        <div class="col-md-4">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-body">
+
+                    <h4>Nearby Repair Shops</h4>
+
+                    <p class="text-muted">
+                        Discover approved repair shops near
+                        your selected location.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-body">
+
+                    <h4>Transparent Pricing</h4>
+
+                    <p class="text-muted">
+                        Compare quotations, repair duration
+                        and warranty periods.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-body">
+
+                    <h4>Verified Shops</h4>
+
+                    <p class="text-muted">
+                        Admin verification helps customers
+                        choose approved repair shops.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

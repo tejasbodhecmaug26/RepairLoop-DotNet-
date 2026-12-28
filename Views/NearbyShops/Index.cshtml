@@ -1,0 +1,141 @@
+﻿@model RepairLoop.ViewModels.NearbyShopSearchViewModel
+
+@using System.Globalization
+
+@{
+    ViewData["Title"] = "Nearby Repair Shops";
+}
+
+<div class="container py-4">
+
+    <h2>Find Nearby Repair Shops</h2>
+
+    <div class="card shadow-sm p-3">
+
+        <form asp-action="Index" method="post">
+
+            <div class="row g-3">
+
+                <div class="col-md-4">
+
+                    <label asp-for="Latitude"></label>
+
+                    <input asp-for="Latitude"
+                           type="number"
+                           step="any"
+                           class="form-control" />
+
+                    <span asp-validation-for="Latitude"
+                          class="text-danger"></span>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <label asp-for="Longitude"></label>
+
+                    <input asp-for="Longitude"
+                           type="number"
+                           step="any"
+                           class="form-control" />
+
+                    <span asp-validation-for="Longitude"
+                          class="text-danger"></span>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <label>Search Radius</label>
+
+                    <select asp-for="RadiusKm"
+                            class="form-select">
+
+                        <option value="5">5 KM</option>
+                        <option value="10">10 KM</option>
+                        <option value="20">20 KM</option>
+                        <option value="50">50 KM</option>
+
+                    </select>
+
+                    <span asp-validation-for="RadiusKm"
+                          class="text-danger"></span>
+
+                </div>
+
+            </div>
+
+            <partial name="_LocationPicker" />
+
+            <button type="submit"
+                    class="btn btn-success mt-3">
+                Search Nearby Shops
+            </button>
+
+            <a asp-controller="Customer"
+               asp-action="Dashboard"
+               class="btn btn-secondary mt-3">
+                Back
+            </a>
+
+        </form>
+
+    </div>
+
+    @if (Model.HasSearched)
+    {
+        <h4 class="mt-4">
+            @Model.Results.Count shops found
+        </h4>
+
+        <p class="text-muted">
+            Sorted by straight-line distance from your location.
+            Search again if you change location.
+        </p>
+
+        @if (Model.Results.Count == 0)
+        {
+            <div class="alert alert-info">
+                No approved shops found within the selected radius.
+            </div>
+        }
+
+        <div class="row g-3">
+
+            @foreach (var shop in Model.Results)
+            {
+                <div class="col-md-4"
+                     data-shop-lat="@shop.Latitude.ToString(CultureInfo.InvariantCulture)"
+                     data-shop-lng="@shop.Longitude.ToString(CultureInfo.InvariantCulture)"
+                     data-shop-name="@shop.ShopName">
+
+                    <div class="card shadow-sm p-3 h-100">
+
+                        <span class="badge bg-success mb-2">
+                            Verified Shop
+                        </span>
+
+                        <h5>@shop.ShopName</h5>
+
+                        <p>@shop.Specialization</p>
+
+                        <p>@shop.Address, @shop.City</p>
+
+                        <strong class="text-success">
+                            @shop.DistanceKm.ToString("F2") km away
+                        </strong>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <partial name="_MapAssets" />
+}

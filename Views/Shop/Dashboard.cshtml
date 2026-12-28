@@ -26,6 +26,7 @@
     @if (!Model.HasShop)
     {
         <div class="card shadow-sm">
+
             <div class="card-body">
 
                 <h4>Register Your Repair Shop</h4>
@@ -42,6 +43,7 @@
                 </a>
 
             </div>
+
         </div>
     }
     else
@@ -83,37 +85,79 @@
 
         <div class="row g-3">
 
-            @foreach (var feature in new[]
-            {
-                "Nearby Repair Requests",
-                "My Quotations",
-                "Appointments",
-                "Repair History"
-            })
-            {
-                <div class="col-md-3">
+            <div class="col-md-3">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body text-center">
 
-                    <div class="card shadow-sm h-100">
+                        <h5>Nearby Repair Requests</h5>
 
-                        <div class="card-body text-center">
-
-                            <h5>@feature</h5>
-
+                        @if (Model.IsShopApproved)
+                        {
+                            <a asp-controller="ShopRequests"
+                               asp-action="Index"
+                               class="btn btn-success">
+                                View Requests
+                            </a>
+                        }
+                        else
+                        {
                             <button class="btn btn-secondary"
                                     disabled>
-
-                                @(Model.IsShopApproved
-                                    ? "Coming Soon"
-                                    : "Approval Required")
-
+                                Approval Required
                             </button>
-
-                        </div>
+                        }
 
                     </div>
-
                 </div>
-            }
+            </div>
+
+            <div class="col-md-3">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body text-center">
+
+                        <h5>My Quotations</h5>
+
+                        <a asp-controller="Quotations"
+                           asp-action="MyQuotations"
+                           class="btn btn-success">
+                            View Quotations
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body text-center">
+
+                        <h5>Appointments</h5>
+
+                        <a asp-controller="Appointments"
+                           asp-action="ShopAppointments"
+                           class="btn btn-success">
+                            View Appointments
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body text-center">
+
+                        <h5>Repair History</h5>
+
+                        <a asp-controller="Repairs"
+                           asp-action="ShopHistory"
+                           class="btn btn-success">
+                            View History
+                        </a>
+
+                    </div>
+                </div>
+            </div>
 
         </div>
     }

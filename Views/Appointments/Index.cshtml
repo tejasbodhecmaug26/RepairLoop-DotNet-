@@ -1,0 +1,220 @@
+﻿@model RepairLoop.ViewModels.AppointmentListViewModel
+
+@{
+    ViewData["Title"] = "Appointments";
+
+    string dashboardController =
+        Model.IsShopOwner ? "Shop" : "Customer";
+}
+
+<div class="container py-4">
+
+    <h2>
+        @(Model.IsShopOwner
+        ? "Shop Appointments"
+        : "My Appointments")
+    </h2>
+
+    <a asp-controller="@dashboardController"
+       asp-action="Dashboard"
+       class="btn btn-secondary mb-3">
+        Back to Dashboard
+    </a>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
+    @if (Model.Appointments.Count == 0)
+    {
+        <div class="alert alert-info">
+            No appointments found.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Shop</th>
+                        <th>Device</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Price</th>
+                        <th>Booking</th>
+                        <th>Repair</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var item in Model.Appointments)
+                    {
+                        <tr>
+                            <td>@item.AppointmentId</td>
+                            <td>@item.ShopName</td>
+                            <td>@item.DeviceName</td>
+
+                            <td>
+                                @item.AppointmentDate.ToString("dd MMM yyyy")
+                            </td>
+
+                            <td>
+                                @item.AppointmentTime.ToString("hh:mm tt")
+                            </td>
+
+                            <td>
+                                ₹@item.Price.ToString("N2")
+                            </td>
+
+                            <td>
+                                @item.BookingStatus
+
+                                @if (!string.IsNullOrWhiteSpace(
+                                    item.CancellationReason))
+                                {
+                                    <small class="d-block text-muted">
+                                        @item.CancellationReason
+                                    </small>
+                                }
+                            </td>
+
+                            <td>
+
+                                @if (item.RepairStatus == "Completed")
+                                {
+                                    <span class="badge bg-success">
+                                        Completed
+                                    </span>
+                                }
+                                else if (item.RepairStatus == "InProgress")
+                                {
+                                    <span class="badge bg-warning text-dark">
+                                        In Progress
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">
+                                        Not Started
+                                    </span>
+                                }
+
+                            </td>
+
+                            <td>
+
+                                @if (item.IsPending)
+                                {
+                                    if (Model.IsShopOwner)
+                                    {
+                                        if (item.CanAccept)
+                                        {
+                                            <form asp-action="Accept"
+                                                  asp-route-id="@item.AppointmentId"
+                                                  method="post"
+                                                  class="d-inline">
+
+                                                <button class="btn btn-success btn-sm">
+                                                    Accept
+                                                </button>
+
+                                            </form>
+                                        }
+
+                                        <form asp-action="Reject"
+                                              asp-route-id="@item.AppointmentId"
+                                              method="post"
+                                              class="d-inline"
+                                              onsubmit="return confirm('Reject this appointment?');">
+
+                                            <button class="btn btn-danger btn-sm">
+                                                Reject
+                                            </button>
+
+                                        </form>
+                                    }
+                                    else
+                                    {
+                                        <form asp-action="Cancel"
+                                              asp-route-id="@item.AppointmentId"
+                                              method="post"
+                                              onsubmit="return confirm('Cancel this booking?');">
+
+                                            <button class="btn btn-danger btn-sm">
+                                                Cancel
+                                            </button>
+
+                                        </form>
+                                    }
+                                }
+                                else if (Model.IsShopOwner &&
+                                         item.BookingStatus == "Accepted")
+                                {
+                                    if (item.RepairStatus == "NotStarted" &&
+                                        item.ShopAvailable)
+                                    {
+                                        <form asp-controller="Repairs"
+                                              asp-action="Start"
+                                              asp-route-id="@item.AppointmentId"
+                                              method="post">
+
+                                            <button class="btn btn-primary btn-sm">
+                                                Start Repair
+                                            </button>
+
+                                        </form>
+                                    }
+                                    else if (item.RepairStatus == "InProgress")
+                                    {
+                                        <a asp-controller="Repairs"
+                                           asp-action="Complete"
+                                           asp-route-id="@item.AppointmentId"
+                                           class="btn btn-success btn-sm">
+                                            Complete Repair
+                                        </a>
+                                    }
+                                }
+                                else if (item.BookingStatus == "Completed")
+                                {
+                                    <a asp-controller="Repairs"
+                                       asp-action="@(Model.IsShopOwner
+                                           ? "ShopHistory"
+                                           : "CustomerHistory")"
+                                       class="btn btn-outline-success btn-sm">
+                                        History
+                                    </a>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">—</span>
+                                }
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+    }
+
+</div>

@@ -209,6 +209,10 @@ namespace RepairLoop.Data
                     RoleName = "Admin"
                 }
             );
+
+            // Session 30: Database Integrity
+
+            RepairLoopIntegrity.Configure(modelBuilder);
         }
     }
 }

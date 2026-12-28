@@ -25,10 +25,13 @@
         <div class="col-md-4">
             <div class="card shadow-sm border-primary h-100">
                 <div class="card-body text-center">
+
                     <h5>Total Customers</h5>
+
                     <h1 class="text-primary fw-bold">
                         @Model.TotalCustomers
                     </h1>
+
                 </div>
             </div>
         </div>
@@ -36,10 +39,13 @@
         <div class="col-md-4">
             <div class="card shadow-sm border-info h-100">
                 <div class="card-body text-center">
+
                     <h5>Total Shop Owners</h5>
+
                     <h1 class="text-info fw-bold">
                         @Model.TotalShopOwners
                     </h1>
+
                 </div>
             </div>
         </div>
@@ -47,10 +53,13 @@
         <div class="col-md-4">
             <div class="card shadow-sm border-success h-100">
                 <div class="card-body text-center">
+
                     <h5>Active Users</h5>
+
                     <h1 class="text-success fw-bold">
                         @Model.ActiveUsers
                     </h1>
+
                 </div>
             </div>
         </div>
@@ -58,10 +67,13 @@
         <div class="col-md-4">
             <div class="card shadow-sm border-danger h-100">
                 <div class="card-body text-center">
+
                     <h5>Blocked Users</h5>
+
                     <h1 class="text-danger fw-bold">
                         @Model.BlockedUsers
                     </h1>
+
                 </div>
             </div>
         </div>
@@ -69,10 +81,13 @@
         <div class="col-md-4">
             <div class="card shadow-sm border-warning h-100">
                 <div class="card-body text-center">
+
                     <h5>Pending Shop Approvals</h5>
+
                     <h1 class="text-warning fw-bold">
                         @Model.PendingShops
                     </h1>
+
                 </div>
             </div>
         </div>
@@ -80,10 +95,13 @@
         <div class="col-md-4">
             <div class="card shadow-sm border-success h-100">
                 <div class="card-body text-center">
+
                     <h5>Verified Repair Shops</h5>
+
                     <h1 class="text-success fw-bold">
                         @Model.VerifiedShops
                     </h1>
+
                 </div>
             </div>
         </div>
@@ -98,8 +116,10 @@
 
     <div class="row g-3">
 
-        <div class="col-md-6">
+        <div class="col-md-4">
+
             <div class="card shadow-sm h-100">
+
                 <div class="card-body">
 
                     <h5>Manage Users</h5>
@@ -115,11 +135,15 @@
                     </a>
 
                 </div>
+
             </div>
+
         </div>
 
-        <div class="col-md-6">
+        <div class="col-md-4">
+
             <div class="card shadow-sm h-100">
+
                 <div class="card-body">
 
                     <h5>Manage Repair Shops</h5>
@@ -135,7 +159,34 @@
                     </a>
 
                 </div>
+
             </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-body">
+
+                    <h5>Reports and Analytics</h5>
+
+                    <p class="text-muted">
+                        View date-wise repair reports,
+                        completed jobs and shop performance.
+                    </p>
+
+                    <a asp-controller="Reports"
+                       asp-action="Index"
+                       class="btn btn-success">
+                        View Reports
+                    </a>
+
+                </div>
+
+            </div>
+
         </div>
 
     </div>

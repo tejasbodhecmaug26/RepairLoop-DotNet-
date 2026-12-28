@@ -1,15 +1,88 @@
-﻿@{
+﻿@model RepairLoop.ViewModels.CustomerDashboardViewModel
+
+@{
     ViewData["Title"] = "Customer Dashboard";
 }
 
-<div class="container py-5">
+<div class="container py-4">
 
-    <h2 class="text-success">
-        Customer Dashboard
-    </h2>
+    <h2>Welcome, @Model.CustomerName!</h2>
 
-    <h4>Welcome, @User.Identity?.Name</h4>
+    <p class="text-muted">
+        Manage and track your device repairs.
+    </p>
 
-    <p>Manage your device repair requests.</p>
+    <div class="row g-3 my-3">
+
+        <div class="col">
+            <div class="card shadow-sm p-3">
+                <h6>Total Requests</h6>
+                <h2>@Model.TotalRequests</h2>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="card shadow-sm p-3">
+                <h6>Open</h6>
+                <h2 class="text-primary">
+                    @Model.OpenRequests
+                </h2>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="card shadow-sm p-3">
+                <h6>Booked</h6>
+                <h2>@Model.BookedRequests</h2>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="card shadow-sm p-3">
+                <h6>Completed</h6>
+                <h2 class="text-success">
+                    @Model.CompletedRequests
+                </h2>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="card shadow-sm p-3">
+                <h6>Cancelled</h6>
+                <h2 class="text-danger">
+                    @Model.CancelledRequests
+                </h2>
+            </div>
+        </div>
+
+    </div>
+
+    <a asp-action="CreateRequest"
+       class="btn btn-success mb-2">
+        + Create Repair Request
+    </a>
+
+    <a asp-action="MyRequests"
+       class="btn btn-outline-success mb-2">
+        My Repair Requests
+    </a>
+
+    <a asp-controller="NearbyShops"
+       asp-action="Index"
+       class="btn btn-primary mb-2">
+        Find Nearby Repair Shops
+    </a>
+
+    <a asp-controller="Appointments"
+       asp-action="MyAppointments"
+       class="btn btn-outline-primary mb-2">
+        My Appointments
+    </a>
+
+    <a asp-controller="Repairs"
+       asp-action="CustomerHistory"
+       class="btn btn-outline-success mb-2">
+        Repair History
+    </a>
 
 </div>

@@ -1,0 +1,149 @@
+﻿@model RepairLoop.ViewModels.RepairRequestViewModel
+
+@using RepairLoop.Helpers
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+<div asp-validation-summary="ModelOnly"
+     class="text-danger"></div>
+
+<div class="row g-3">
+
+    <div class="col-md-6">
+
+        <label asp-for="DeviceType" class="form-label"></label>
+
+        <select asp-for="DeviceType"
+                asp-items="@(new SelectList(DropdownOptions.DeviceTypes))"
+                class="form-select">
+
+            <option value="">-- Select Device Type --</option>
+
+        </select>
+
+        <span asp-validation-for="DeviceType"
+              class="text-danger"></span>
+
+    </div>
+
+    <div class="col-md-6">
+
+        <label asp-for="Brand" class="form-label"></label>
+
+        <select asp-for="Brand"
+                asp-items="@(new SelectList(DropdownOptions.Brands))"
+                class="form-select">
+
+            <option value="">-- Select Brand --</option>
+
+        </select>
+
+        <span asp-validation-for="Brand"
+              class="text-danger"></span>
+
+    </div>
+
+    <div class="col-md-6">
+
+        <label asp-for="DeviceModel" class="form-label"></label>
+
+        <input asp-for="DeviceModel"
+               class="form-control"
+               placeholder="Example: iPhone 13" />
+
+        <span asp-validation-for="DeviceModel"
+              class="text-danger"></span>
+
+    </div>
+
+    <div class="col-md-6">
+
+        <label asp-for="IssueType" class="form-label"></label>
+
+        <select asp-for="IssueType"
+                asp-items="@(new SelectList(DropdownOptions.IssueTypes))"
+                class="form-select">
+
+            <option value="">-- Select Issue Type --</option>
+
+        </select>
+
+        <span asp-validation-for="IssueType"
+              class="text-danger"></span>
+
+    </div>
+
+    <div class="col-12">
+
+        <label asp-for="Description" class="form-label"></label>
+
+        <textarea asp-for="Description"
+                  rows="4"
+                  class="form-control"
+                  placeholder="Describe your device problem"></textarea>
+
+        <span asp-validation-for="Description"
+              class="text-danger"></span>
+
+    </div>
+
+    <div class="col-md-6">
+
+        <label asp-for="City" class="form-label"></label>
+
+        <select asp-for="City"
+                asp-items="@(new SelectList(DropdownOptions.Cities))"
+                class="form-select">
+
+            <option value="">-- Select City --</option>
+
+        </select>
+
+        <span asp-validation-for="City"
+              class="text-danger"></span>
+
+    </div>
+
+    <div class="col-md-6">
+
+        <label asp-for="PinCode" class="form-label"></label>
+
+        <input asp-for="PinCode"
+               maxlength="6"
+               inputmode="numeric"
+               class="form-control"
+               placeholder="Example: 411001" />
+
+        <span asp-validation-for="PinCode"
+              class="text-danger"></span>
+
+    </div>
+
+    <div class="col-md-6">
+
+        <label asp-for="Latitude" class="form-label"></label>
+
+        <input asp-for="Latitude"
+               type="number"
+               step="any"
+               class="form-control" />
+
+        <span asp-validation-for="Latitude"
+              class="text-danger"></span>
+
+    </div>
+
+    <div class="col-md-6">
+
+        <label asp-for="Longitude" class="form-label"></label>
+
+        <input asp-for="Longitude"
+               type="number"
+               step="any"
+               class="form-control" />
+
+        <span asp-validation-for="Longitude"
+              class="text-danger"></span>
+
+    </div>
+
+</div>
